@@ -12,109 +12,88 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
     <link rel="stylesheet" href="./css/animations.css" />
-    <style>
-      body {
-        position: relative;
-        overflow-x: hidden;
-        background: #120b1f;
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        z-index: 0;
-        inset: -18px;
-        background-image: url("./static/animated/background.webp");
-        background-size: cover;
-        background-position: center;
-        filter: blur(8px) saturate(0.8) brightness(0.7) contrast(1.05);
-        opacity: 0.85;
-        transform: scale(1.04);
-      }
-
-      body::after {
-        content: "";
-        position: fixed;
-        z-index: 0;
-        inset: 0;
-        background:
-          radial-gradient(circle at 20% 20%, rgba(128, 58, 180, 0.2), transparent 45%),
-          linear-gradient(135deg, rgba(28, 5, 48, 0.45), rgba(74, 25, 105, 0.2), rgba(10, 4, 20, 0.5));
-        mix-blend-mode: multiply;
-        opacity: 0.7;
-        pointer-events: none;
-      }
-
-      body > * {
-        position: relative;
-        z-index: 1;
-      }
-
-      #socials-section,
-      #socials-section > *,
-      #socials-section a {
-        position: relative;
-        z-index: 100;
-        pointer-events: auto;
-      }
-    </style>
     <script type="module" src="./core/main.js"></script>
   </head>
 
-  <body class="min-h-screen bg-[#120b1f] text-white antialiased selection:bg-purple-400/30">
-    <main class="mx-auto flex min-h-screen w-full max-w-5xl items-center justify-center px-4 py-10 sm:px-6 sm:py-16">
-      <section class="profile-card fade-in-up relative w-full min-w-0 overflow-visible rounded-3xl border-2 border-purple-900/80 bg-[#1b102b]/80 shadow-lg backdrop-blur-xl" style="--fade-delay: 0ms">
-        <div class="ambient-glow" aria-hidden="true">
-          <span class="glow-orb glow-orb-one"></span>
-          <span class="glow-orb glow-orb-two"></span>
-          <span class="glow-orb glow-orb-three"></span>
-          <span class="glow-orb glow-orb-four"></span>
-        </div>
+  <body class="min-h-screen bg-[#1b102b] text-white antialiased selection:bg-purple-400/30">
+    <div class="ambient-glow" aria-hidden="true">
+      <span class="glow-orb glow-orb-one"></span>
+      <span class="glow-orb glow-orb-two"></span>
+      <span class="glow-orb glow-orb-three"></span>
+      <span class="glow-orb glow-orb-four"></span>
+    </div>
+
+    <div class="relative z-10 mx-auto grid w-full max-w-6xl gap-10 px-5 py-10 sm:px-8 md:grid-cols-[18rem_1fr] md:gap-0 md:py-16">
+      <!-- Sidebar -->
+      <aside class="fade-in-up md:sticky md:top-16 md:self-start md:border-r md:border-purple-900/80 md:pr-10" style="--fade-delay: 0ms">
         <div class="relative">
-          <div class="fade-in-up overflow-hidden rounded-t-3xl" style="--fade-delay: 100ms">
+          <img
+            src="./static/imgs/banner.webp"
+            alt="Valra's banner"
+            class="h-32 w-full rounded-3xl object-cover"
+          />
+          <div class="absolute -bottom-16 left-1/2 -translate-x-1/2">
             <img
-              src="./static/imgs/banner.webp"
-              alt="Valra's banner"
-              class="h-56 w-full object-cover"
+              src="./static/imgs/pfp.webp"
+              alt="Valra's profile picture"
+              class="h-32 w-32 rounded-full object-cover object-center"
             />
           </div>
-
-          <div class="fade-in-up -mt-20 flex flex-col items-center gap-5 px-5 text-center sm:px-12 md:flex-row md:items-end md:gap-6 md:text-left" style="--fade-delay: 200ms">
-            <div class="relative flex w-40 shrink-0 flex-col items-center">
-              <div id="status-bubble" class="absolute -right-6 -top-12 flex flex-col items-center"></div>
-              <img
-                src="./static/imgs/pfp.webp"
-                alt="Valra's profile picture"
-                class="h-40 w-40 rounded-full object-cover object-center"
-              />
-              <p class="mt-3 text-2xl font-semibold text-purple-100">Valra</p>
-            </div>
-          </div>
         </div>
 
-        <div class="fade-in-up min-w-0 p-5 pt-8 sm:p-12 sm:pt-10" style="--fade-delay: 200ms">
-          <div class="min-w-0">
-            <h2 class="text-sm font-semibold uppercase tracking-[0.25em] text-purple-300">About Me</h2>
-            <p id="description" class="mt-5 max-w-4xl space-y-2 text-left text-base leading-8 text-slate-300 sm:text-lg">
-                
-            </p>
-
-            <h2 class="mt-8 text-sm font-semibold uppercase tracking-[0.25em] text-purple-300">Projects</h2>
-            <div id="projects" class="mt-3"></div>
-            <h2 class="mt-8 text-sm font-semibold uppercase tracking-[0.25em] text-purple-300">Socials</h2>
-            <div id="socials-section" class="mt-3 min-w-0"></div>
-            <p class="mt-10 text-xs text-slate-500"></p>
-            <h2 class="mt-8 text-sm font-semibold uppercase tracking-[0.25em] text-purple-300">Github Sponsors &lt;3</h2>
-            <div id="sponsors-section" class="mt-3 min-w-0"></div>
-            <h2 class="mt-8 text-sm font-semibold uppercase tracking-[0.25em] text-purple-300">Art</h2>
-            <div id="art-section" class="mt-3 min-w-0"></div>
-            <h2 class="mt-8 text-sm font-semibold uppercase tracking-[0.25em] text-purple-300">Silly stuff</h2>
-            <div id="misc" class="mt-3 min-w-0"></div>
-            <h2 class="mt-8 text-sm font-semibold uppercase tracking-[0.25em] text-purple-300">bleh</h2>
-            <div id="bleh-section" class="mt-3 min-w-0"></div>
-          </div>
+        <div class="mt-20 text-center">
+          <h1 class="text-2xl font-semibold text-purple-100">Valra</h1>
+          <p class="mt-1 text-sm text-slate-400">
+            <span class="trans-gradient font-medium">she/her</span>
+          </p>
         </div>
-      </section>
-    </main>
+
+        <nav id="section-nav" class="mt-8 hidden flex-col gap-1 md:flex" aria-label="Sections"></nav>
+
+        <div id="social-icons" class="mt-8 flex flex-wrap justify-center gap-2"></div>
+      </aside>
+
+      <!-- Content -->
+      <main class="min-w-0 space-y-12 md:pl-12">
+        <section id="about" class="fade-in-up scroll-mt-16" style="--fade-delay: 100ms">
+          <h2 class="section-title">About Me</h2>
+          <p id="description" class="mt-5 space-y-2 text-left text-base leading-8 text-slate-300 sm:text-lg"></p>
+        </section>
+
+        <section id="projects-section" class="fade-in-up scroll-mt-16" style="--fade-delay: 150ms">
+          <h2 class="section-title">Projects</h2>
+          <div id="projects" class="mt-3"></div>
+        </section>
+
+        <section id="socials" class="fade-in-up scroll-mt-16" style="--fade-delay: 200ms">
+          <h2 class="section-title">Socials</h2>
+          <div id="socials-section" class="mt-3 min-w-0"></div>
+        </section>
+
+        <section id="sponsors" class="fade-in-up scroll-mt-16" style="--fade-delay: 250ms">
+          <h2 class="section-title">Github Sponsors &lt;3</h2>
+          <div id="sponsors-section" class="mt-3 min-w-0"></div>
+        </section>
+
+        <section id="art" class="fade-in-up scroll-mt-16" style="--fade-delay: 300ms">
+          <h2 class="section-title">Art</h2>
+          <div id="art-section" class="mt-3 min-w-0"></div>
+        </section>
+
+        <section id="silly" class="fade-in-up scroll-mt-16" style="--fade-delay: 350ms">
+          <h2 class="section-title">Silly stuff</h2>
+          <div id="misc" class="mt-3 min-w-0"></div>
+        </section>
+
+        <section id="bleh" class="fade-in-up scroll-mt-16" style="--fade-delay: 400ms">
+          <h2 class="section-title">bleh</h2>
+          <div id="bleh-section" class="mt-3 min-w-0"></div>
+        </section>
+
+        <footer class="pt-4 text-xs text-slate-500">
+          made with &lt;3 (and too much roblox) by Valra
+        </footer>
+      </main>
+    </div>
   </body>
 </html>

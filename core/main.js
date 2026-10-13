@@ -1,37 +1,7 @@
 import { createContainer } from "./container.js";
 import { createPill } from "./pill.js";
 
-const profileCard = document.querySelector(".profile-card");
-if (profileCard && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  let framePending = false;
-  let latestPointer = null;
-
-  const updateCardGlow = () => {
-    framePending = false;
-    if (!latestPointer) return;
-
-    const rect = profileCard.getBoundingClientRect();
-    const x = Math.min(Math.max(latestPointer.clientX - rect.left, 0), rect.width);
-    const y = Math.min(Math.max(latestPointer.clientY - rect.top, 0), rect.height);
-    const distanceX = Math.max(rect.left - latestPointer.clientX, 0, latestPointer.clientX - rect.right);
-    const distanceY = Math.max(rect.top - latestPointer.clientY, 0, latestPointer.clientY - rect.bottom);
-    const distance = Math.hypot(distanceX, distanceY);
-    const glowStrength = Math.max(0, 1 - distance / 220);
-
-    profileCard.style.setProperty("--mouse-x", `${x}px`);
-    profileCard.style.setProperty("--mouse-y", `${y}px`);
-    profileCard.style.setProperty("--mouse-glow", glowStrength.toFixed(3));
-  };
-
-  window.addEventListener("pointermove", (event) => {
-    latestPointer = event;
-    if (!framePending) {
-      framePending = true;
-      requestAnimationFrame(updateCardGlow);
-    }
-  }, { passive: true });
-}
-
+// About me
 const description = document.querySelector("#description");
 if (description) {
   const bioLines = [
@@ -54,7 +24,7 @@ if (description) {
   description.replaceChildren(
     ...bioLines.map((line, index) => {
       const lineElement = document.createElement("span");
-      lineElement.className = index === 0 ? "block" : "block";
+      lineElement.className = "block";
 
       if (index === 0) {
         lineElement.append("I'm Valra! I go by ");
@@ -71,18 +41,166 @@ if (description) {
     }),
   );
 }
-// comment to see if it fixes deployment
+
+// Projects
 const projects = [
   { label: "RoValra", href: "https://www.rovalra.com" },
 ];
-document.querySelector("#misc").append(
+
+const projectElements = projects.map(({ label, href }) =>
+  createPill({
+    label,
+    tag: "a",
+    href,
+    className: "w-full justify-start px-6 py-4 text-left text-base text-purple-50 hover:bg-purple-500/35 text-[17px]",
+  }),
+);
+
+document.querySelector("#projects").append(createContainer({
+  className: "grid gap-3",
+  children: projectElements,
+}));
+
+// Socials
+const socials = [
+  { label: "X", username: "ValraSwag", href: "https://x.com/valraswag", icon: "fa-brands fa-x-twitter" },
+  { label: "Discord", username: "Valra", href: "https://discord.com/users/766999344146153482", icon: "fa-brands fa-discord" },
+  { label: "YouTube", username: "NotValra", href: "https://www.youtube.com/@NotValra", icon: "fa-brands fa-youtube" },
+  { label: "TikTok", username: "ValraWantBanana", href: "https://www.tiktok.com/@valrawantbanana", icon: "fa-brands fa-tiktok" },
+  { label: "GitHub", username: "NotValra", href: "https://github.com/NotValra", icon: "fa-brands fa-github" },
+  { label: "HackerOne", username: "Valra", href: "https://hackerone.com/valra", brandIcon: "hackerone" },
+  { label: "Roblox", username: "NotValra", href: "https://www.roblox.com/users/447170745/profile", brandIcon: "roblox" }
+];
+
+const brandIconPaths = {
+  hackerone: "M7.207 0c-.4836 0-.8774.1018-1.1823.3002-.3044.2003-.4592.4627-.4592.7798v21.809c0 .2766.1581.5277.4752.7609.315.2335.7031.3501 1.1664.3501.4427 0 .8306-.1166 1.1678-.3501.3352-.231.5058-.4843.5058-.761V1.0815c0-.319-.1623-.5769-.4893-.7813C8.0644.1018 7.6702 0 7.207 0zm9.5234 8.662c-.4836 0-.8717.0981-1.1683.3007l-4.439 2.7822c-.1988.1861-.2841.4687-.2473.855.0342.3826.2108.747.5238 1.0907.3145.346.6662.5626 1.0684.6547.3963.0899.6973.041.8962-.143l1.7551-1.0951v9.7817c0 .2767.1522.5278.4607.761.3007.2335.6873.3501 1.1504.3501.463 0 .863-.1166 1.1983-.3501.3371-.2332.5058-.4843.5058-.761V9.7381c0-.3193-.165-.577-.4898-.7754-.3252-.2026-.7288-.3007-1.2143-.3007z",
+  roblox: "M11.676 0 0 44.166 43.577 56l11.676-44.166zm20.409 35.827-12.177-3.308 3.264-12.342 12.182 3.308z"
+};
+
+function createSocialIcon({ icon, brandIcon }, sizeClass) {
+  if (brandIcon) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", brandIcon === "roblox" ? "0 0 55.253 56" : "0 0 18.45 23.6");
+    svg.setAttribute("class", `${sizeClass} shrink-0 fill-current`);
+    svg.setAttribute("aria-hidden", "true");
+
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", brandIconPaths[brandIcon]);
+    path.setAttribute("fill-rule", "evenodd");
+    path.setAttribute("clip-rule", "evenodd");
+    svg.append(path);
+    return svg;
+  }
+
+  const iconElement = document.createElement("i");
+  iconElement.className = `${icon} text-base leading-none`;
+  iconElement.setAttribute("aria-hidden", "true");
+  return iconElement;
+}
+
+function createSocialLink({ label, username, href }, className) {
+  const link = document.createElement("a");
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noreferrer";
+  link.className = className;
+  link.setAttribute("aria-label", `${label} · ${username}`);
+  link.title = `${label} · ${username}`;
+  return link;
+}
+
+const socialElements = socials.map((social) => {
+  const displayLabel = `${social.label} · ${social.username}`;
+  const link = createPill({
+    label: displayLabel,
+    tag: "a",
+    href: social.href,
+    className: "max-w-full gap-2 whitespace-normal break-words px-4 py-2 text-center text-purple-200 hover:bg-purple-500/35",
+  });
+  link.target = "_blank";
+  link.rel = "noreferrer";
+  link.setAttribute("aria-label", displayLabel);
+  link.title = displayLabel;
+  link.append(createSocialIcon(social, "h-4 w-4"));
+  return link;
+});
+
+document.querySelector("#socials-section").append(createContainer({
+  className: "flex min-w-0 flex-wrap justify-center gap-2 md:justify-start",
+  children: socialElements,
+}));
+
+document.querySelector("#social-icons")?.append(
+  ...socials.map((social) => {
+    const link = createSocialLink(
+      social,
+      "flex h-10 w-10 items-center justify-center rounded-full bg-purple-500/20 text-purple-200 transition hover:bg-purple-500/35 focus:outline-none focus:ring-2 focus:ring-purple-300",
+    );
+    link.append(createSocialIcon(social, "h-4 w-4"));
+    return link;
+  }),
+);
+
+// Sidebar section nav
+const nav = document.querySelector("#section-nav");
+if (nav) {
+  const sections = [...document.querySelectorAll("main section[id]")];
+  const navLinks = new Map(sections.map((section) => {
+    const link = document.createElement("a");
+    link.href = `#${section.id}`;
+    link.className = "nav-link";
+    link.textContent = section.querySelector(".section-title")?.textContent ?? section.id;
+    nav.append(link);
+    return [section, link];
+  }));
+
+  const updateActiveLink = () => {
+    const atBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const current = atBottom
+      ? sections.at(-1)
+      : sections.findLast((section) => section.getBoundingClientRect().top <= window.innerHeight * 0.35) ?? sections[0];
+    navLinks.forEach((link, section) => link.classList.toggle("is-active", section === current));
+  };
+
+  window.addEventListener("scroll", updateActiveLink, { passive: true });
+  updateActiveLink();
+}
+
+// Silly stuff
+const misc = document.querySelector("#misc");
+misc.append(
   createPill({
     label: "I HEARD VALRA DOESN'T LIKE ME! - LucentWaves *does cute kawaii cyber criminal dance*",
-
     className: "uppercase tracking-[0.1em]",
   }),
 );
 
+const funnyVideo = document.createElement("video");
+funnyVideo.className = "mt-4 block max-h-[24rem] max-w-2xl";
+funnyVideo.controls = true;
+funnyVideo.loop = true;
+funnyVideo.muted = false;
+funnyVideo.autoplay = false;
+funnyVideo.playsInline = true;
+funnyVideo.preload = "metadata";
+funnyVideo.setAttribute("aria-label", "Valra video");
+
+const funnyVideoSource = document.createElement("source");
+funnyVideoSource.src = "./static/imgs/VALRADOESNTLIKEME.webm";
+funnyVideoSource.type = "video/webm";
+funnyVideo.append(funnyVideoSource, "Your browser does not support HTML5 video.");
+
+const blahajImage = document.createElement("img");
+blahajImage.src = "./static/imgs/blahaj.webp";
+blahajImage.alt = "Blahaj";
+blahajImage.className = "mx-auto mt-4 max-h-[12rem] w-full max-w-2xl";
+
+const gilbertImage = document.createElement("img");
+gilbertImage.src = "./static/imgs/GILBERT.webp";
+gilbertImage.alt = "Gilbert";
+gilbertImage.className = "mx-auto mt-4 max-h-[12rem] w-full max-w-2xl";
+
+misc.append(funnyVideo, blahajImage, gilbertImage);
 
 // Art gallery
 const artSection = document.querySelector("#art-section");
@@ -104,11 +222,10 @@ async function loadArtGallery() {
       return image;
     });
 
-    const gallery = createContainer({
+    artSection.append(createContainer({
       className: "grid gap-4 sm:grid-cols-2",
       children: artImages,
-    });
-    artSection.append(gallery);
+    }));
   } catch (error) {
     console.error("Could not load the art gallery.", error);
   }
@@ -156,128 +273,3 @@ async function loadSponsors() {
 }
 
 loadSponsors();
-
-// Images
-const funnyVideo = document.createElement("video");
-funnyVideo.className = "mt-4 block max-h-[24rem] max-w-2xl ";
-funnyVideo.controls = true;
-funnyVideo.loop = true;
-funnyVideo.muted = false;
-funnyVideo.autoplay = false;
-funnyVideo.playsInline = true;
-funnyVideo.preload = "metadata";
-funnyVideo.setAttribute("aria-label", "Valra video");
-
-
-
-const funnyVideoSource = document.createElement("source");
-funnyVideoSource.src = "./static/imgs/VALRADOESNTLIKEME.webm";
-funnyVideoSource.type = "video/webm";
-funnyVideo.append(funnyVideoSource, "Your browser does not support HTML5 video.");
-document.querySelector("#misc").append(funnyVideo);
-
-
-const blahajImage = document.createElement("img");
-blahajImage.src = "./static/imgs/blahaj.webp";
-blahajImage.className = "mx-auto mt-4 max-h-[12rem] w-full max-w-2xl  ";
-
-document.querySelector("#misc").append(blahajImage);
-const gilbertImage = document.createElement("img");
-gilbertImage.src = "./static/imgs/GILBERT.webp";
-gilbertImage.className = "mx-auto mt-4 max-h-[12rem] w-full max-w-2x1";
-document.querySelector("#misc").append(gilbertImage);
-
-
-
-// status
-const statusPill = createPill({
-  label: "Haiiii :3",
-  className: "!bg-[#1b102b] -translate-x-2 px-6 py-3 text-lg text-purple-100",
-});
-
-const statusBubbleLarge = document.createElement("span");
-statusBubbleLarge.className = "h-3 w-3 translate-x-8 rounded-full bg-[#1b102b]";
-
-const statusBubbleSmall = document.createElement("span");
-statusBubbleSmall.className = "mt-1 h-2 w-2 translate-x-6 rounded-full bg-[#1b102b]";
-
-document.querySelector("#status-bubble").append(
-  statusPill,
-  statusBubbleLarge,
-  statusBubbleSmall,
-);
-
-const socials = [
-  { label: "X", username: "ValraSwag", href: "https://x.com/valraswag", icon: "fa-brands fa-x-twitter" },
-  { label: "Discord", username: "Valra", href: "https://discord.com/users/766999344146153482", icon: "fa-brands fa-discord" },
-  { label: "YouTube", username: "NotValra", href: "https://www.youtube.com/@NotValra", icon: "fa-brands fa-youtube" },
-  { label: "TikTok", username: "ValraWantBanana", href: "https://www.tiktok.com/@valrawantbanana", icon: "fa-brands fa-tiktok" },
-  { label: "GitHub", username: "NotValra", href: "https://github.com/NotValra", icon: "fa-brands fa-github" },
-  { label: "HackerOne", username: "Valra", href: "https://hackerone.com/valra", brandIcon: "hackerone" },
-  { label: "Roblox", username: "NotValra", href: "https://www.roblox.com/users/447170745/profile", brandIcon: "roblox" }
-];
-
-const brandIconPaths = {
-  hackerone: "M7.207 0c-.4836 0-.8774.1018-1.1823.3002-.3044.2003-.4592.4627-.4592.7798v21.809c0 .2766.1581.5277.4752.7609.315.2335.7031.3501 1.1664.3501.4427 0 .8306-.1166 1.1678-.3501.3352-.231.5058-.4843.5058-.761V1.0815c0-.319-.1623-.5769-.4893-.7813C8.0644.1018 7.6702 0 7.207 0zm9.5234 8.662c-.4836 0-.8717.0981-1.1683.3007l-4.439 2.7822c-.1988.1861-.2841.4687-.2473.855.0342.3826.2108.747.5238 1.0907.3145.346.6662.5626 1.0684.6547.3963.0899.6973.041.8962-.143l1.7551-1.0951v9.7817c0 .2767.1522.5278.4607.761.3007.2335.6873.3501 1.1504.3501.463 0 .863-.1166 1.1983-.3501.3371-.2332.5058-.4843.5058-.761V9.7381c0-.3193-.165-.577-.4898-.7754-.3252-.2026-.7288-.3007-1.2143-.3007z",
-  roblox: "M11.676 0 0 44.166 43.577 56l11.676-44.166zm20.409 35.827-12.177-3.308 3.264-12.342 12.182 3.308z"
-};
-
-function createBrandIcon(name) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", name === "roblox" ? "0 0 55.253 56" : "0 0 18.45 23.6");
-  svg.setAttribute("class", "h-4 w-4 shrink-0 fill-current");
-  svg.setAttribute("aria-hidden", "true");
-
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute("d", brandIconPaths[name]);
-  path.setAttribute("fill-rule", "evenodd");
-  path.setAttribute("clip-rule", "evenodd");
-  svg.append(path);
-  return svg;
-}
-
-const socialElements = socials.map(({ label, username, href, icon, brandIcon }) => {
-  const displayLabel = `${label} · ${username}`;
-  const link = createPill({
-    label: displayLabel,
-    tag: "a",
-    href,
-    className: "max-w-full gap-2 whitespace-normal break-words px-4 py-2 text-center text-purple-200 hover:bg-purple-500/35",
-  });
-  link.target = "_blank";
-  link.rel = "noreferrer";
-  link.setAttribute("aria-label", displayLabel);
-  link.title = displayLabel;
-
-  const iconElement = brandIcon ? createBrandIcon(brandIcon) : document.createElement("i");
-  if (icon) {
-    iconElement.className = icon;
-    iconElement.setAttribute("aria-hidden", "true");
-  }
-  link.append(iconElement);
-
-  return link;
-});
-
-const socialsContainer = createContainer({
-  className: "flex min-w-0 flex-wrap justify-center gap-2 md:justify-start",
-  children: socialElements,
-});
-
-document.querySelector("#socials-section").append(socialsContainer);
-
-const projectElements = projects.map(({ label, href }) =>
-  createPill({
-    label,
-    tag: "a",
-    href,
-    className: "w-full justify-start px-6 py-4 text-left text-base text-purple-50 hover:bg-purple-500/35 text-[17px]",
-  }),
-);
-
-const projectsContainer = createContainer({
-  className: "grid gap-3",
-  children: projectElements,
-});
-
-document.querySelector("#projects").append(projectsContainer);
