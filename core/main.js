@@ -26,7 +26,7 @@ if (description) {
       lineElement.className = "block";
 
       if (index === 0) {
-        lineElement.append("I'm Valra! I go by ");
+        lineElement.append("I'm Valra or Valerie! I go by ");
 
         const pronouns = document.createElement("span");
         pronouns.className = "trans-gradient font-medium";
