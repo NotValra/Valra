@@ -44,6 +44,7 @@ if (description) {
 // Projects
 const projects = [
   { label: "RoValra", href: "https://www.rovalra.com" },
+  { label: "Roillion", href: "https://www.roillion.io" },
 ];
 
 const projectElements = projects.map(({ label, href }) =>
