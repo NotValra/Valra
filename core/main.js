@@ -29,7 +29,7 @@ if (description) {
         lineElement.append("I'm Valra or Valerie! I go by ");
 
         const pronouns = document.createElement("span");
-        pronouns.className = "trans-gradient font-medium";
+        pronouns.className = "font-medium";
         pronouns.textContent = "she/her";
         lineElement.append(pronouns, " pronouns, I am so autistic its wild and with a bit of ADHD aswell, and I like Roblox a little too much.");
       } else {
