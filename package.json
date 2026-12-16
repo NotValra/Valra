@@ -1,0 +1,18 @@
+{
+  "name": "valra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "roavatar-renderer": "^1.11.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "vite": "^8.4.4"
+  }
+}

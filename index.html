@@ -1,99 +1,88 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="I am just Valra :3" />
-    <link rel="icon" type="image/png" href="./static/imgs/pfp.webp" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="I am just Valra :3">
+    <link rel="icon" type="image/webp" href="/static/imgs/pfp.webp">
     <title>Valra :3</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="./css/animations.css" />
-    <script type="module" src="./core/main.js"></script>
-  </head>
+    <link rel="stylesheet" href="/src/style.css">
+    <script src="/draco_decoder.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>I AM VALRA!</h1>
+            <p class="muted">I might like roblox a little too much</p>
+            <div id="avatar-slot"></div>
+        </header>
 
-  <body class="min-h-screen bg-[#1b102b] text-white antialiased selection:bg-purple-400/30">
-    <div class="ambient-glow" aria-hidden="true">
-      <span class="glow-orb glow-orb-one"></span>
-      <span class="glow-orb glow-orb-two"></span>
-      <span class="glow-orb glow-orb-three"></span>
-      <span class="glow-orb glow-orb-four"></span>
-    </div>
-
-    <div class="relative z-10 mx-auto grid w-full max-w-6xl gap-10 px-5 py-10 sm:px-8 md:grid-cols-[18rem_1fr] md:gap-0 md:py-16">
-      <!-- Sidebar -->
-      <aside class="fade-in-up md:sticky md:top-16 md:self-start md:border-r md:border-purple-900/80 md:pr-10" style="--fade-delay: 0ms">
-        <div class="relative">
-          <img
-            src="./static/imgs/banner.webp"
-            alt="Valra's banner"
-            class="h-32 w-full rounded-3xl object-cover"
-          />
-          <div class="absolute -bottom-16 left-1/2 -translate-x-1/2">
-            <img
-              src="./static/imgs/pfp.webp"
-              alt="Valra's profile picture"
-              class="h-32 w-32 rounded-full object-cover object-center"
-            />
-          </div>
-        </div>
-
-        <div class="mt-20 text-center">
-          <h1 class="text-2xl font-semibold text-purple-100">Valra</h1>
-          <p class="mt-1 text-sm text-slate-400">
-            <span class="font-medium">she/her</span>
-          </p>
-        </div>
-
-        <nav id="section-nav" class="mt-8 hidden flex-col gap-1 md:flex" aria-label="Sections"></nav>
-
-        <div id="social-icons" class="mt-8 flex flex-wrap justify-center gap-2"></div>
-      </aside>
-
-      <!-- Content -->
-      <main class="min-w-0 space-y-12 md:pl-12">
-        <section id="about" class="fade-in-up scroll-mt-16" style="--fade-delay: 100ms">
-          <h2 class="section-title">About Me</h2>
-          <p id="description" class="mt-5 space-y-2 text-left text-base leading-8 text-slate-300 sm:text-lg"></p>
+        <section id="about">
+            <h2>about me</h2>
+            <p>I'm Valra or Valerie! I go by <strong>she/her</strong> pronouns, I am so autistic its wild and with a bit of ADHD aswell, and I like Roblox a little too much.</p>
+            <p>I have been on Roblox since 2015, and never left. You may know me from RoValra :3</p>
+            <p>On January 1st 2025 I started RoValra a chrome extension as a fun project, and it might have grown since then.</p>
+            <p>I love to datamine Roblox (rarely tbf) and leak upcoming updates. Sometimes I also do some bug bounty hunting on Roblox :3</p>
+            <p>I really like Roblox as a platform if you couldn't tell, however the games suck for the most part LOL</p>
+            <p>Also I am the only REAL Valra cuz I come up when you search Valra on google 😡 L to all the others using the name Valra</p>
+            <h3>fun facts</h3>
+            <ul>
+                <li>I got into development from Roblox game development around 2020-2022 and made many projects I never finished.</li>
+                <li>Before RoValra I liked to dig and find stuff in Roblox's APIs, so I partly started RoValra to put that knowledge to use.</li>
+                <li>I'm actively QA testing for a bunch of Roblox games, notably QA tested for a game made by @woozynate on Roblox.</li>
+                <li>I barely play Roblox for fun anymore, I just develop RoValra :) and same for any games for that matter other than Rhythia</li>
+            </ul>
         </section>
 
-        <section id="projects-section" class="fade-in-up scroll-mt-16" style="--fade-delay: 150ms">
-          <h2 class="section-title">Projects</h2>
-          <div id="projects" class="mt-3"></div>
+        <section id="projects">
+            <h2>projects</h2>
+            <div class="cards">
+                <a class="card" href="https://www.rovalra.com" target="_blank" rel="noreferrer">RoValra. A Roblox browser extension</a>
+                <a class="card" href="https://www.roillion.io" target="_blank" rel="noreferrer">Roillion. A daily triva game about Roblox</a>
+            </div>
         </section>
 
-        <section id="socials" class="fade-in-up scroll-mt-16" style="--fade-delay: 200ms">
-          <h2 class="section-title">Socials</h2>
-          <div id="socials-section" class="mt-3 min-w-0"></div>
+        <section id="socials">
+            <h2>socials / Contacts</h2>
+            <p>If you work at Roblox and want to reach out please send me a PM on the devforums or a DM on Discord.</p>
+            <p>I read every message request on Discord so just make sure it has all context needed in the first message otherwise I might deny it.</p>
+            <div class="pills">
+                <a class="pill" href="https://x.com/valraswag" target="_blank" rel="noreferrer">X · ValraSwag</a>
+                <a class="pill" href="https://discord.com/users/766999344146153482" target="_blank" rel="noreferrer">Discord · Valra</a>
+                <a class="pill" href="https://www.youtube.com/@NotValra" target="_blank" rel="noreferrer">YouTube · NotValra</a>
+                <a class="pill" href="https://www.tiktok.com/@valrawantbanana" target="_blank" rel="noreferrer">TikTok · ValraWantBanana</a>
+                <a class="pill" href="https://github.com/NotValra" target="_blank" rel="noreferrer">GitHub · NotValra</a>
+                <a class="pill" href="https://hackerone.com/valra" target="_blank" rel="noreferrer">HackerOne · Valra</a>
+                <a class="pill" href="https://www.roblox.com/users/447170745/profile" target="_blank" rel="noreferrer">Roblox · NotValra</a>
+            </div>
         </section>
 
-        <section id="sponsors" class="fade-in-up scroll-mt-16" style="--fade-delay: 250ms">
-          <h2 class="section-title">Github Sponsors &lt;3</h2>
-          <div id="sponsors-section" class="mt-3 min-w-0"></div>
+        <section id="sponsors">
+            <h2>github sponsors &lt;3</h2>
+            <div id="sponsor-list" class="sponsors"></div>
         </section>
 
-        <section id="art" class="fade-in-up scroll-mt-16" style="--fade-delay: 300ms">
-          <h2 class="section-title">Art</h2>
-          <div id="art-section" class="mt-3 min-w-0"></div>
+        <section id="art">
+            <h2>art</h2>
+            <div id="art-list" class="art"></div>
         </section>
 
-        <section id="silly" class="fade-in-up scroll-mt-16" style="--fade-delay: 350ms">
-          <h2 class="section-title">Silly stuff</h2>
-          <div id="misc" class="mt-3 min-w-0"></div>
+        <section id="silly">
+            <h2>silly stuff</h2>
+            <p class="pill static">I HEARD VALRA DOESN'T LIKE ME! - LucentWaves *does cute kawaii cyber criminal dance*</p>
+            <video controls loop playsinline preload="metadata" aria-label="Valra video">
+                <source src="/static/imgs/VALRADOESNTLIKEME.webm" type="video/webm">
+            </video>
+            <div class="silly-imgs">
+                <img src="/static/imgs/blahaj.webp" alt="Blahaj" loading="lazy">
+                <img src="/static/imgs/GILBERT.webp" alt="Gilbert" loading="lazy">
+            </div>
         </section>
 
-        <section id="bleh" class="fade-in-up scroll-mt-16" style="--fade-delay: 400ms">
-          <h2 class="section-title">bleh</h2>
-          <div id="bleh-section" class="mt-3 min-w-0"></div>
-        </section>
-
-        <footer class="pt-4 text-xs text-slate-500">
-          made with &lt;3 (and too much roblox) by Valra
-        </footer>
-      </main>
-    </div>
-  </body>
+        <footer class="muted">Something something I like Roblox something</footer>
+    </main>
+    <div id="avatar"></div>
+    <script type="module" src="/src/sections.js"></script>
+    <script type="module" src="/src/main.js"></script>
+</body>
 </html>

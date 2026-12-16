@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env.local
+public/draco_decoder.js
+.env
+.env.*
+!.env.example
