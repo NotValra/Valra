@@ -1,4 +1,5 @@
 import { API, AnimatorWrapper, Authentication, CFrame, FLAGS, OutfitModel, OutfitRenderer, RBXRenderer } from "roavatar-renderer"
+import { AVATAR_H, AVATAR_W, BODY_HALF_WIDTH, avatarScale, openLayout, ui } from "./layout.js"
 
 const USER_ID = 447170745
 
@@ -69,17 +70,14 @@ FLAGS.USE_WORKERS = true
 
 const look = { yaw: 0, pitch: 0, targetYaw: 0, targetPitch: 0, weight: 1 }
 const body = { yaw: 0 }
-const state = { mode: "idle", climbTime: 0, runSpeed: 1 }
+const state = { mode: "idle", runSpeed: 1 }
 
-const PX_PER_CLIMB_CYCLE = 260
-const RUN_PX_PER_SEC = 1800
+const RUN_PX_PER_SEC = 1300
 const RUN_ANIM_SPEED = 1.6
-const BODY_HALF_WIDTH = 85
 const GRAVITY = 2400
 const TERMINAL_VELOCITY = 1000
-const FALL_LAG = 0.9
-const FALL_MAX_LAG = 380
 const JUMP_VELOCITY = 950
+const FACE_PANEL_YAW = -0.45
 const JUMP_GRAVITY = 2800
 
 const renderAnimation = AnimatorWrapper.prototype.renderAnimation
@@ -87,13 +85,10 @@ AnimatorWrapper.prototype.renderAnimation = function (addTime = 1 / 60, ...rest)
     const track = this.data.currentAnimationTrack
     const anim = this.data.currentAnimation
     if (track?.length) {
-        let t = null
-        if (state.mode === "climb" && anim === "climb") {
-            t = state.climbTime * track.length - addTime
-        } else if (state.mode === "run" && anim === "run") {
-            t = track.timePosition + addTime * (state.runSpeed - 1)
+        if (state.mode === "run" && anim === "run") {
+            const t = track.timePosition + addTime * (state.runSpeed - 1)
+            track.timePosition = ((t % track.length) + track.length) % track.length
         }
-        if (t !== null) track.timePosition = ((t % track.length) + track.length) % track.length
     }
 
     const result = renderAnimation.call(this, addTime, ...rest)
@@ -112,9 +107,6 @@ function turnJoint(joint, yaw, pitch) {
     const transform = joint.Prop("Transform")
     joint.setProperty("Transform", transform.multiply(CFrame.fromEulerAngles(pitch, yaw, 0, "YXZ")), true)
 }
-
-const AVATAR_W = 360
-const AVATAR_H = 460
 
 async function main() {
     const container = document.getElementById("avatar")
@@ -154,7 +146,7 @@ async function main() {
 
     frameCamera(outfitRenderer)
     followCursor(container)
-    dockOnScroll(container, outfitRenderer)
+    moveAvatar(container, outfitRenderer)
 }
 
 function frameCamera(outfitRenderer) {
@@ -178,91 +170,66 @@ function followCursor(container) {
     })
 }
 
-function dockOnScroll(container, outfitRenderer) {
+function moveAvatar(container, outfitRenderer) {
     const slot = document.getElementById("avatar-slot")
-    const content = document.querySelector("main")
-    const pos = { x: 0, y: 0, vy: 0, ready: false }
-
-    let lastScrollY = window.scrollY
-    let lastScrollTime = 0
-    let scrollingDown = true
-    let lift = 0
+    const pos = { x: 0, y: 0, vy: 0, ready: false, dropping: true }
     const jump = { active: false, y: 0, vy: 0 }
+    let scale = avatarScale()
 
     const isOnHer = (x, y) => {
-        if (container.classList.contains("tucked-away")) return false
-        const r = container.getBoundingClientRect()
-        const cx = r.left + AVATAR_W / 2
-        return Math.abs(x - cx) < BODY_HALF_WIDTH && y > r.top + 90 && y < r.top + AVATAR_H - 20
+        const cx = pos.x + (AVATAR_W * scale) / 2
+        const top = pos.y + jump.y
+        return Math.abs(x - cx) < BODY_HALF_WIDTH * scale
+            && y > top + 90 * scale && y < top + (AVATAR_H - 20) * scale
     }
     window.addEventListener("mousemove", (e) => {
         document.body.classList.toggle("over-avatar", isOnHer(e.clientX, e.clientY))
     })
     window.addEventListener("click", (e) => {
-        if (!isOnHer(e.clientX, e.clientY) || jump.active || state.mode === "run") return
+        if (!isOnHer(e.clientX, e.clientY) || jump.active || state.mode === "run" || pos.dropping) return
         jump.active = true
         jump.vy = -JUMP_VELOCITY
-    })
-
-    window.addEventListener("scroll", () => {
-        const dy = window.scrollY - lastScrollY
-        if (dy !== 0) scrollingDown = dy > 0
-        if (dy > 0 && window.scrollY > 40) lift += dy * FALL_LAG
-        lastScrollY = window.scrollY
-        lastScrollTime = performance.now()
-        state.climbTime -= dy / PX_PER_CLIMB_CYCLE
-    }, { passive: true })
+    }, true)
 
     const target = () => {
-        const docked = window.scrollY > 40
-        if (!docked) {
-            const r = slot.getBoundingClientRect()
-            return { x: r.left, y: r.top, docked }
-        }
-        const gutter = content.getBoundingClientRect().left
-        return {
-            x: Math.max(4 - (AVATAR_W / 2 - BODY_HALF_WIDTH), gutter - 16 - AVATAR_W / 2 - BODY_HALF_WIDTH),
-            y: (window.innerHeight - AVATAR_H) / 2,
-            docked,
-        }
+        if (ui.open) return openLayout().avatar
+        const r = slot.getBoundingClientRect()
+        return { x: r.left, y: r.top }
     }
 
     let lastFrame = performance.now()
     const tick = (now = performance.now()) => {
         const dt = Math.min((now - lastFrame) / 1000, 0.1)
         lastFrame = now
+        scale = avatarScale()
         const t = target()
 
         if (!pos.ready) {
             pos.x = t.x
-            pos.y = t.y
+            pos.y = -AVATAR_H * scale
             pos.ready = true
         }
 
         const dx = t.x - pos.x
-        const running = Math.abs(dx) > 1
+        const running = !pos.dropping && Math.abs(dx) > 1
         if (running) {
             pos.x += Math.sign(dx) * Math.min(Math.abs(dx), RUN_PX_PER_SEC * dt)
         } else {
             pos.x = t.x
         }
-        const slotTop = slot.getBoundingClientRect().top
-        const overText = pos.x + AVATAR_W / 2 + BODY_HALF_WIDTH > content.getBoundingClientRect().left + 24
-        if (t.docked && !running && lift > 0) {
-            pos.y = Math.max(pos.y - lift, Math.min(pos.y, t.y - FALL_MAX_LAG))
-        }
-        lift = 0
 
-        let dropping = false
-        if (!t.docked && !running) pos.y = t.y
-        else if (running && overText) pos.y = slotTop
-        else if (t.docked && pos.y < t.y - 2) {
-            dropping = true
-            pos.y = Math.max(pos.y, -AVATAR_H)
+        if (pos.dropping) {
             pos.vy = Math.min(pos.vy + GRAVITY * dt, TERMINAL_VELOCITY)
             pos.y = Math.min(t.y, pos.y + pos.vy * dt)
-        } else pos.y += (t.y - pos.y) * Math.min(1, dt * 6)
-        if (!dropping) pos.vy = 0
+            if (pos.y >= t.y) {
+                pos.dropping = false
+                pos.vy = 0
+            }
+        } else if (running) {
+            pos.y += (t.y - pos.y) * Math.min(1, dt * 8)
+        } else {
+            pos.y = t.y
+        }
 
         if (jump.active) {
             jump.vy += JUMP_GRAVITY * dt
@@ -273,16 +240,11 @@ function dockOnScroll(container, outfitRenderer) {
             }
         }
 
-        container.style.transform = `translate(${pos.x}px, ${pos.y + jump.y}px)`
-        container.classList.toggle("tucked-away", t.docked && window.innerWidth <= 640)
-
-        const scrolling = now - lastScrollTime < 150
-        const falling = t.docked && (dropping || (scrolling && scrollingDown))
+        container.style.transform = `translate(${pos.x}px, ${pos.y + jump.y}px) scale(${scale})`
 
         const mode = running ? "run"
             : jump.active ? (jump.vy < 0 ? "jump" : "fall")
-            : falling ? "fall"
-            : t.docked && scrolling ? "climb"
+            : pos.dropping ? "fall"
             : "idle"
         if (mode !== state.mode) {
             state.mode = mode
@@ -290,7 +252,9 @@ function dockOnScroll(container, outfitRenderer) {
         }
         state.runSpeed = RUN_ANIM_SPEED
 
-        const yawTarget = mode === "run" ? (dx < 0 ? 1 : -1) * Math.PI / 2 : mode === "climb" ? Math.PI : 0
+        const yawTarget = mode === "run" ? (dx < 0 ? 1 : -1) * Math.PI / 2
+            : ui.open && mode === "idle" ? FACE_PANEL_YAW
+            : 0
         const diff = ((yawTarget - body.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI
         body.yaw += diff * Math.min(1, dt * 10)
 

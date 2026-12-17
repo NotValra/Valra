@@ -10,13 +10,62 @@
     <script src="/draco_decoder.js" defer></script>
 </head>
 <body>
-    <main>
-        <header>
-            <h1>I AM VALRA!</h1>
-            <p class="muted">I might like roblox a little too much</p>
-            <div id="avatar-slot"></div>
-        </header>
+    <header class="top">
+        <h1>I AM VALRA!</h1>
+        <p class="muted">I might like roblox a little too much</p>
+    </header>
 
+    <div class="stage" id="stage">
+        <div class="ring" id="ring">
+            <div class="side left">
+                <button class="card3d" data-section="about" style="--i:0">
+                    <span class="card-inner">
+                        <span class="card-title">about me</span>
+                        <span class="card-sub">I love Roblox web APIs</span>
+                    </span>
+                </button>
+                <button class="card3d" data-section="projects" style="--i:1">
+                    <span class="card-inner">
+                        <span class="card-title">projects</span>
+                        <span class="card-sub"><span class="chip">RoValra</span><span class="chip">Roillion</span></span>
+                    </span>
+                </button>
+                <button class="card3d" data-section="socials" style="--i:2">
+                    <span class="card-inner">
+                        <span class="card-title">socials / contacts</span>
+                        <span class="card-sub">where to find me</span>
+                    </span>
+                </button>
+            </div>
+
+            <div id="avatar-slot"></div>
+
+            <div class="side right">
+                <button class="card3d" data-section="sponsors" style="--i:3">
+                    <span class="card-inner">
+                        <span class="card-title">github sponsors</span>
+                        <span class="card-sub" id="sponsor-peek">the goats &lt;3</span>
+                    </span>
+                </button>
+                <button class="card3d" data-section="art" style="--i:4">
+                    <span class="card-inner">
+                        <span class="card-title">art</span>
+                        <span class="card-sub peek-row" id="art-peek"></span>
+                    </span>
+                </button>
+                <button class="card3d" data-section="silly" style="--i:5">
+                    <span class="card-inner">
+                        <span class="card-title">silly stuff</span>
+                        <span class="card-sub">blahaj, gilbert &amp; crimes</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="muted">Something something I like Roblox something</footer>
+
+    <div id="sections" hidden>
         <section id="about">
             <h2>about me</h2>
             <p>I'm Valra or Valerie! I go by <strong>she/her</strong> pronouns, I am so autistic its wild and with a bit of ADHD aswell, and I like Roblox a little too much.</p>
@@ -46,6 +95,7 @@
             <h2>socials / Contacts</h2>
             <p>If you work at Roblox and want to reach out please send me a PM on the devforums or a DM on Discord.</p>
             <p>I read every message request on Discord so just make sure it has all context needed in the first message otherwise I might deny it.</p>
+            <p>Same goes for if anyone else wants to reach out.</p>
             <div class="pills">
                 <a class="pill" href="https://x.com/valraswag" target="_blank" rel="noreferrer">X · ValraSwag</a>
                 <a class="pill" href="https://discord.com/users/766999344146153482" target="_blank" rel="noreferrer">Discord · Valra</a>
@@ -78,11 +128,19 @@
                 <img src="/static/imgs/GILBERT.webp" alt="Gilbert" loading="lazy">
             </div>
         </section>
+    </div>
 
-        <footer class="muted">Something something I like Roblox something</footer>
-    </main>
+    <div id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+        <div class="panel-head">
+            <h2 class="panel-title" id="panel-title"></h2>
+            <button class="panel-close" type="button" aria-label="Close">×</button>
+        </div>
+        <div class="panel-body"></div>
+    </div>
+
     <div id="avatar"></div>
     <script type="module" src="/src/sections.js"></script>
+    <script type="module" src="/src/stage.js"></script>
     <script type="module" src="/src/main.js"></script>
 </body>
 </html>

@@ -8,6 +8,14 @@ for (const [path, url] of Object.entries(art)) {
     artList.append(img)
 }
 
+const artPeek = document.getElementById("art-peek")
+for (const url of Object.values(art).slice(0, 3)) {
+    const img = document.createElement("img")
+    img.src = url
+    img.alt = ""
+    artPeek?.append(img)
+}
+
 async function loadSponsors() {
     const list = document.getElementById("sponsor-list")
     try {
@@ -28,6 +36,18 @@ async function loadSponsors() {
 
             link.append(img)
             list.append(link)
+        }
+
+        const peek = document.getElementById("sponsor-peek")
+        if (peek && sponsors.length) {
+            peek.replaceChildren()
+            peek.classList.add("peek-row", "round")
+            for (const { avatar_url } of sponsors.slice(0, 5)) {
+                const img = document.createElement("img")
+                img.src = avatar_url
+                img.alt = ""
+                peek.append(img)
+            }
         }
     } catch {}
 }
